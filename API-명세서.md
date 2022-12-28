@@ -532,3 +532,109 @@ GET | `/perfume/<int:perfume_id>/recommend/`
 <br>
 
 ## 전체 브랜드 조회 API
+method | url
+-- | --
+GET | `/perfume/brand/`
+
+**Request**
+```
+
+```
+**Response**
+- success : `200 Ok`
+```
+[
+  {
+    "id":id,
+    "origin_id":origin_id,
+    "image":image,
+    "title":title,
+    "website":website,
+    "brand_desc":brand_desc,
+    "brand_desc_ko":brand_desc_ko,
+  }
+.....
+]
+```
+
+<br>
+
+## 브랜드 상세조회 API
+method | url
+-- | --
+GET | `/perfume/brand/<int:brand_id>/`
+
+**Request**
+```
+
+```
+**Response**
+- success : `200 Ok`
+```
+{
+    "id": 73,
+    "brand_perfume": [
+        {
+            "id": 3595,
+            "perfume_reviews": [],
+            "avg_grade": 0,
+            "likes": [],
+            "likes_count": likes_count,
+            "brand_title": brand_title,
+            "top_notes": [].
+            "heart_notes": [],
+            "base_notes": [],
+            "none_notes": [],
+            "origin_id": origin_id,
+            "image": image,
+            "title": title,
+            "gender": gender,
+            "price": price,
+            "price_unit": "USD",
+            "launch_date":launch_date,
+            "desc": desc,
+            "desc_ko": desc_ko,
+            "brand": brand
+        }
+     .......
+    ],
+    "origin_id": origin_id,
+    "image": image,
+    "title": title,
+    "website": website,
+    "brand_desc": brand_desc,
+    "brand_desc_ko": brand_desc_ko
+}
+```
+
+<br>
+
+## 브랜드 랜덤 조회 API(8개 랜덤 출력)
+method | url
+-- | --
+GET | `/perfume/brand/random/`
+
+**Request**
+```
+
+```
+**Response**
+- success : `200 Ok`
+```
+[
+    {
+        "id": id,
+        "origin_id": origin_id,
+        "image": image,
+        "title": title,
+        "website": website,
+        "brand_desc": brand_desc,
+        "brand_desc_ko": brand_desc_ko
+    },
+..... 
+]
+```
+
+<br>
+
+## 
