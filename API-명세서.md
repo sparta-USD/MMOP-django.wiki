@@ -42,6 +42,12 @@ GET | /users/activate/< str:uidb64 >/< str:token >/
 
 <br>
 
+***
+
+# CustomPerfume앱 API
+
+
+***
 
 # Perfume앱 API
 ## 향수목록 조회 API
