@@ -227,8 +227,43 @@ GET | `/users/`
 
 <br>
 
-## 개인정보 수정 API
+## 마이페이지 - 개인정보 수정 API
+method | url
+-- | --
+PUT | `/users/`
 
+**Request**
+```
+{
+   "username":username,
+   "phone_number":phone_number,
+   "email":email
+}
+```
+**Response**
+- success : `HTTP_200_OK` 
+- fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
+
+<br>
+
+## 마이페이지 - 비밀번호 변경 API
+method | url
+-- | --
+PUT | `/users/`
+
+**Request**
+```
+{
+   "origin_password":origin_password,
+   "password":password,
+   "password2":password2,
+}
+```
+**Response**
+- success : `HTTP_200_OK` 
+- fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
+
+<br>
 <hr>
 
 # Custom_Perfume 앱 API
