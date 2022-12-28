@@ -1,7 +1,3 @@
-# API 명세서
-
-***
-
 ## Users앱 API
 ### 로그인 API
 method | url
