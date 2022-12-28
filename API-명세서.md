@@ -283,6 +283,21 @@ method | url
 -- | --
 GET | `/perfume/`
 
+<br>
+
+query string | 설명
+-- | --
+`?page=<int:page>` | 페이지 번호
+`?page_size=<int:page_size>` | 한 페이지 크기
+`?search=title,brand_titile,note_name,kor_note_name` | 향수이름, 브랜드 이름, note 이름, note 이름(한글)
+`?ordering=-lanch_date` | 최신순 정렬
+`?ordering=-likes_count` | 인기순 정렬
+`?ordering=-avg_reviews_grade` | 리뷰평점순 정렬
+`?ordering=-reviews_count` | 리뷰많은순 정렬
+`?ordering=-?` | 랜덤 정렬
+
+<br>
+
 **Request**
 ```
 
@@ -369,6 +384,17 @@ method | url
 -- | --
 GET | `/perfume/simple/`
 
+<br>
+
+query string | 설명
+-- | --
+`?page=<int:page>` | 페이지 번호
+`?page_size=<int:page_size>` | 한 페이지 크기
+`?search=<str:title, brand_title` | 향수이름, 브랜드 이름
+`?ordering=<__all__>` | 전체 필드 정렬
+
+<br>
+
 **Request**
 ```
 
@@ -421,6 +447,77 @@ GET | `/perfume/simple/`
 ```
 
 <br>
+ 
+## 향수 상세조회 API
+method | url
+-- | --
+GET | `/perfume/<int:perfume_id>/`
+
+**Request**
+```
+
+```
+**Response**
+- success : `200 Ok`
+```
+{
+    "id": id,
+    "perfume_reviews": [],
+    "avg_grade": avg_grade,
+    "likes": [],
+    "likes_count": likes_count,
+    "brand_title": brand_title,
+    "top_notes": [
+        {
+            "id": id,
+            "name": name,
+            "kor_name": kor_name,
+            "image": image,
+            "note_category": note_category
+        }
+    ],
+    "heart_notes": [
+        {
+            "id": id,
+            "name": name,
+            "kor_name": kor_name,
+            "image": image,
+            "note_category": note_category
+        }
+    ],
+    "base_notes": [
+        {
+            "id": id,
+            "name": name,
+            "kor_name": kor_name,
+            "image": image,
+            "note_category": note_category
+        }
+    ],
+    "none_notes": [
+         {
+            "id": id,
+            "name": name,
+            "kor_name": kor_name,
+            "image": image,
+            "note_category": note_category
+        }
+    ],
+    "origin_id": origin_id,
+    "image": image,
+    "title": title,
+    "gender": gender,
+    "price": price,
+    "price_unit": "USD",
+    "launch_date": launch_date,
+    "desc": desc,
+    "desc_ko": desc_ko,
+    "brand": brand_id
+}
+```
+
+<br>
+
 
 ## 선호도조사 API
 method | url
