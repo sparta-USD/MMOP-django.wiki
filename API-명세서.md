@@ -19,6 +19,6 @@ Response
     "refresh":refresh_token
 }
 ```
-- Fail : `HTTP_401_UNAUTHORIZED`
+- fail : `HTTP_401_UNAUTHORIZED`
 
 <br>
