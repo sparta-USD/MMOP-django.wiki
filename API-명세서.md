@@ -138,6 +138,97 @@ password_reset_done.html
 - fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
 
 <br>
+
+## 마이페이지 조회 API
+method | url
+-- | --
+GET | `/users/`
+
+**Request**
+```
+```
+**Response**
+- success : `HTTP_200_OK` 
+```
+{
+    "id": id,
+    "user_reviews": [
+        {
+            "id": id
+            "user": user,
+            "perfume": {
+                "id": id,
+                "brand_title": brand_title,
+                "origin_id": origin_id,
+                "image": image,
+                "title": title,
+                "gender": gender,
+                "price": price,
+                "price_unit": "USD",
+                "launch_date": launch_date,
+                "desc": desc
+                "desc_ko": desc_ko,
+                "brand": brand,
+                "top_notes": [],
+                "heart_notes": [],
+                "base_notes": [],
+                "none_notes": [],
+                "likes": []
+            },
+            "good_content": "",
+            "bad_content": "",
+            "grade": grade,
+            "survey": true,
+            "image": image,
+            "created_at": created_at,
+            "updated_at": updated_at
+        },
+       ......
+    ],
+    "like_perfume": [],
+    "custom_perfume": [
+        {
+            "id": id,
+            "note01": {
+                "id": id,
+                "name": name,
+                "kor_name": kor_name,
+                "image": image,
+                "note_category": note_category
+            },
+            "note02": {},
+            "note03": {},
+            "package": {
+                "id": id,
+                "name": name,
+                "image": image,
+                "package_category": package_category
+            },
+            "creator_username": creator_username,
+            "title": title,
+            "logo": logo,
+            "created_at": created_at,
+            "creator": creator
+        }
+    ],
+    "email": email,
+    "is_active": true,
+    "is_admin": true,
+    "email_valid": true,
+    "username": username,
+    "password": password,
+    "created_at": created_at,
+    "last_login": last_login,
+    "provider": null,
+    "phone_number": null
+}
+```
+- fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
+
+<br>
+
+## 개인정보 수정 API
+
 <hr>
 
 # Custom_Perfume 앱 API
