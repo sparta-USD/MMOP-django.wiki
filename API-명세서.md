@@ -8,21 +8,21 @@ method | url
 -- | --
 POST | /users/signin/
 
-#### Request
+Request
 ```
 {    
     ”email”:email,   
     “password”:password 
 }
 ```
-#### Response
-success : `200 Ok`
+Response
+- success : `200 Ok`
 ```
 {    
     "access":access_token,
     "refresh":refresh_token
 }
 ```
-Fail : `HTTP_401_UNAUTHORIZED`
+- Fail : `HTTP_401_UNAUTHORIZED`
 
 <br>
