@@ -210,7 +210,7 @@ POST | `/custom_perfume/`
 **Response**
 - success : `HTTP_201_CREATED`
 
-- - fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
+- fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
 
 <br>
 
@@ -637,4 +637,163 @@ GET | `/perfume/brand/random/`
 
 <br>
 
-## 
+## 리뷰 조회하기 API
+method | url
+-- | --
+GET | `/perfume/<int:perfume_id>/reviews/`
+
+**Request**
+```
+
+```
+**Response**
+- success : `200 Ok`
+```
+[
+    {
+        "id": id,
+        "user": user,
+        "perfume": {
+            "id": id,
+            "brand_title": brand_title,
+            "origin_id": origin_id,
+            "image": image,
+            "title": title,
+            "gender": gender,
+            "price": price,
+            "price_unit": "USD",
+            "launch_date": launch_date,
+            "desc": desc,
+            "desc_ko": desc_ko,
+            "brand": brand,
+            "top_notes": [],
+            "heart_notes": [],
+            "base_notes": [],
+            "none_notes": [],
+            "likes": []
+        },
+        "good_content": "",
+        "bad_content": "",
+        "grade": grade,
+        "survey": true,
+        "image": image,
+        "created_at":created_at,
+        "updated_at": updated_at
+    },
+....
+]
+```
+- fail : `HTTP_400_BAD_REQUEST`
+
+<br>
+
+## 리뷰 작성하기 API
+method | url
+-- | --
+POST | `/perfume/<int:perfume_id>/reviews/`
+
+**Request**
+```
+{
+    "id": id,
+    "good_content": good_content,
+    "bad_content": bad_content,
+    "grade": grade,
+    "survey": false,
+    "image": image,
+    "created_at": created_at,
+    "updated_at": updated_at,
+    "user": user_id,
+    "perfume": perfume_id
+}
+```
+**Response**
+- success : `HTTP_201_CREATED` 
+
+- fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED` `HTTP_403_FORBIDDEN`
+
+<br>
+
+## 리뷰 수정하기 API
+method | url
+-- | --
+PUT | `/perfume/reviews/<int:review_id>/`
+
+**Request**
+```
+{
+    "good_content": good_content,
+    "bad_content": bad_content,
+    "grade": grade,
+    "image": image
+}
+```
+**Response**
+- success : `HTTP_200_OK` 
+
+- fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED` `HTTP_403_FORBIDDEN`
+
+<br>
+
+## 리뷰 삭제하기 API
+method | url
+-- | --
+DELETE | `/perfume/reviews/<int:review_id>/`
+
+**Request**
+```
+
+```
+**Response**
+- success : `HTTP_204_NO_CONTENT` 
+```
+{
+    "messages": "리뷰가 삭제 되었습니다."
+}
+```
+- fail : `HTTP_401_UNAUTHORIZED` `HTTP_403_FORBIDDEN`
+
+<br>
+
+## 향수 찜하기 API
+method | url
+-- | --
+POST | `/perfume/<int:perfume_id>/like/`
+
+**Request**
+```
+{
+   "perfume_id":perfume_id,
+   "user":user,
+}
+```
+**Response**
+- success : `HTTP_200_OK` 
+```
+{
+    "messages": "찜 목록에서 추가되었습니다!"
+}
+```
+- fail : `HTTP_401_UNAUTHORIZED`
+
+<br>
+
+## 찜 해제하기 API
+method | url
+-- | --
+DELETE | `/perfume/<int:perfume_id>/like/`
+
+**Request**
+```
+
+```
+**Response**
+- success : `HTTP_200_OK` 
+```
+{
+    "messages": "찜 목록에서 해제되었습니다!"
+}
+```
+- fail : `HTTP_401_UNAUTHORIZED`
+
+<br>
