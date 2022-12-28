@@ -4,14 +4,14 @@ method | url
 -- | --
 POST | /users/signin/
 
-Request
+**Request**
 ```
 {    
     ”email”:email,   
     “password”:password 
 }
 ```
-Response
+**Response**
 - success : `200 Ok`
 ```
 {    
@@ -28,10 +28,10 @@ method | url
 -- | --
 GET | /users/activate/< str:uidb64 >/< str:token >/
 
-Request
+**Request**
 ```
 ```
-Response
+**Response**
 - success : `HTTP_200_OK`
 ```
 {
@@ -49,11 +49,11 @@ method | url
 -- | --
 GET | /perfume/
 
-Request
+**Request**
 ```
 
 ```
-Response
+**Response**
 - success : `200 Ok`
 ```
 {
@@ -135,11 +135,11 @@ method | url
 -- | --
 GET | /perfume/simple/
 
-Request
+**Request**
 ```
 
 ```
-Response
+**Response**
 - success : `200 Ok`
 ```
 {
