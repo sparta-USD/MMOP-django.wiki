@@ -227,7 +227,7 @@ GET | `/users/`
 
 <br>
 
-## 개인정보 및 비밀번호 수정 API API
+## 개인정보 및 비밀번호 수정 API
 method | url
 -- | --
 PUT | `/users/`
