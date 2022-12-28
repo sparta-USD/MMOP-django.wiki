@@ -2,17 +2,17 @@
 ## 로그인 API
 method | url
 -- | --
-POST | /users/signin/
+POST | `/users/signin/`
 
-**Request**
+Request
 ```
 {    
-    ”email”:email,   
-    “password”:password 
+    "email":email,   
+    “password":password 
 }
 ```
-**Response**
-- success : `200 Ok`
+Response
+- success : `HTTP_200_OK`
 ```
 {    
     "access":access_token,
@@ -26,12 +26,12 @@ POST | /users/signin/
 ## 이메일 인증 API
 method | url
 -- | --
-GET | /users/activate/< str:uidb64 >/< str:token >/
+GET | `/users/activate/<str:uidb64>/<str:token>/`
 
-**Request**
+Request
 ```
 ```
-**Response**
+Response
 - success : `HTTP_200_OK`
 ```
 {
@@ -42,11 +42,234 @@ GET | /users/activate/< str:uidb64 >/< str:token >/
 
 <br>
 
-***
+## 회원가입 API
+method | url
+-- | --
+POST | `/users/signup/`
 
-# CustomPerfume앱 API
+Request
+```
+{
+   "email":email,
+   "username":username,
+   "password":password,
+   "password2":password2
+}
+```
+Response
+- success : `HTTP_200_OK`
+```
+{
+    "email": email,
+    "email_valid": false,
+    "username": username,
+    "password": password,
+    "phone_number": phone_number
+}
+```
+- fail : `HTTP_400_BAD_REQUEST`
+
+<br>
+
+## 카카오로그인 API
+method | url
+-- | --
+POST | `/users/oauth/callback/kakao/`
+
+Request
+```
+{
+    "token": kakao_access_token
+}
+```
+Response
+- success : `HTTP_200_OK`
+```
+{
+    "access":access_token,
+    "refresh":refresh_token
+}
+```
+- fail : `HTTP_400_BAD_REQUEST`
+
+<br>
+
+## 비밀번호 초기화 메일 전송 API
+method | url
+-- | --
+POST | `/users/password_reset/`
+
+Request
+```
+{
+   "email":email
+}
+```
+Response
+- success : `HTTP_200_OK`
+```
+{
+    "access":access_token,
+    "refresh":refresh_token
+}
+```
+- fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
+
+<br>
 
 
+## 비밀번호재설정 API
+method | url
+-- | --
+POST | `/users/password_reset_confirm/<uidb64>/<token>`
+
+Request
+```
+{
+  "new_password":new_password,
+  "new_password2":new_password2
+}
+```
+Response
+- success : `HTTP_200_OK` 
+```
+password_reset_done.html
+```
+- fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
+
+<br>
+<hr>
+<br>
+
+# Custom_Perfume 앱 API
+
+## 커스텀 향수 목록 조회 API
+method | url
+-- | --
+GET | `/custom_perfume/`
+
+Response
+- success : `HTTP_200_OK`
+```
+{
+  "id":id,   
+  "creator_username":creator_username,   
+  "logo":logo,   
+  "title":title,  
+  "note01" : { 
+    "id": id,                 
+    "name":name,                   
+    "kor_name":kor_name,                   "image":image,                   
+    "note_category":note_category 
+  },
+  "note02" : { 
+    "id": id,                 
+    "name":name,                   
+    "kor_name":kor_name,                   "image":image,                   
+    "note_category":note_category 
+  },
+  "note03" : { 
+    "id": id,                 
+    "name":name,                   
+    "kor_name":kor_name,                   "image":image,                   
+    "note_category":note_category 
+  },
+  "package": { 
+    "id": id,                   
+    "name": name,                    
+    "image": image,                
+    "package_category":package_category
+  }
+}
+```
+
+<br>
+
+## 커스텀 향수 생성 API
+method | url
+-- | --
+POST | `/custom_perfume/`
+
+Request
+```
+{
+  "id":id,   
+  "logo":logo,   
+  "title":title,   
+  "created_at":created_at,   
+  "creator": creator,   
+  "note01" : note01,   
+  "note02" : note02,   
+  "note03" : note03,   
+  "package":package,
+}
+```
+
+Response
+- success : `HTTP_201_CREATED`
+
+- - fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
+
+<br>
+
+## 커스텀 향수 상세 조회 API
+method | url
+-- | --
+GET | `/custom_perfume//<int:custom_perfume_id>`
+
+Response
+- success : `HTTP_200_OK`
+```
+{
+  "id":id,   
+  "creator_username":creator_username,   
+  "logo":logo,   
+  "title":title,  
+  "note01" : { 
+    "id": id,                 
+    "name":name,                   
+    "kor_name":kor_name,                   "image":image,                   
+    "note_category":note_category 
+  },
+  "note02" : { 
+    "id": id,                 
+    "name":name,                   
+    "kor_name":kor_name,                   "image":image,                   
+    "note_category":note_category 
+  },
+  "note03" : { 
+    "id": id,                 
+    "name":name,                   
+    "kor_name":kor_name,                   "image":image,                   
+    "note_category":note_category 
+  },
+  "package": { 
+    "id": id,                   
+    "name": name,                    
+    "image": image,                
+    "package_category":package_category
+  }
+}
+```
+<br>
+
+## 커스텀 향수 삭제 API
+method | url
+-- | --
+DELETE | `/custom_perfume/<int:custom_perfume_id>`
+
+Response
+- success : `HTTP_204_NO_CONTENT`
+```
+{
+  "messages": "커스텀한 향수가 삭제 되었습니다."
+}
+```
+
+
+- fail : `HTTP_401_UNAUTHORIZED` `HTTP_403_FORBIDDEN`
+
+<br>
 ***
 
 # Perfume앱 API
