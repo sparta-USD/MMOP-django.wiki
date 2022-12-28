@@ -121,7 +121,7 @@ POST | `/users/password_reset/`
 ## 비밀번호재설정 API
 method | url
 -- | --
-POST | `/users/password_reset_confirm/<uidb64>/<token>`
+POST | `/users/password_reset_confirm/<uidb64>/<token>/`
 
 **Request**
 ```
@@ -327,7 +327,7 @@ POST | `/custom_perfume/`
 ## 커스텀 향수 상세 조회 API
 method | url
 -- | --
-GET | `/custom_perfume/<int:custom_perfume_id>`
+GET | `/custom_perfume/<int:custom_perfume_id>/`
 
 **Response**
 - success : `HTTP_200_OK`
@@ -371,7 +371,7 @@ GET | `/custom_perfume/<int:custom_perfume_id>`
 ## 커스텀 향수 삭제 API
 method | url
 -- | --
-DELETE | `/custom_perfume/<int:custom_perfume_id>`
+DELETE | `/custom_perfume/<int:custom_perfume_id>/`
 
 **Response**
 - success : `HTTP_204_NO_CONTENT`
