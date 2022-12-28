@@ -227,7 +227,7 @@ GET | `/users/`
 
 <br>
 
-## 마이페이지 - 개인정보 수정 API
+## 개인정보 및 비밀번호 수정 API API
 method | url
 -- | --
 PUT | `/users/`
@@ -237,23 +237,7 @@ PUT | `/users/`
 {
    "username":username,
    "phone_number":phone_number,
-   "email":email
-}
-```
-**Response**
-- success : `HTTP_200_OK` 
-- fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
-
-<br>
-
-## 마이페이지 - 비밀번호 변경 API
-method | url
--- | --
-PUT | `/users/`
-
-**Request**
-```
-{
+   "email":email,
    "origin_password":origin_password,
    "password":password,
    "password2":password2,
@@ -429,7 +413,7 @@ query string | 설명
 
 ```
 **Response**
-- success : `200 Ok`
+- success : `HTTP_200_OK`
 ```
 {
    "next": next,
@@ -526,7 +510,7 @@ query string | 설명
 
 ```
 **Response**
-- success : `200 Ok`
+- success : `HTTP_200_OK`
 ```
 {
     "next": next,
@@ -584,7 +568,7 @@ GET | `/perfume/<int:perfume_id>/`
 
 ```
 **Response**
-- success : `200 Ok`
+- success : `HTTP_200_OK`
 ```
 {
     "id": id,
@@ -645,7 +629,7 @@ GET | `/perfume/<int:perfume_id>/`
 <br>
 
 
-## 선호도조사 API
+## 향수 추천 선호도조사 조회 API
 method | url
 -- | --
 GET | `/perfume/survey/`
@@ -655,7 +639,7 @@ GET | `/perfume/survey/`
 
 ```
 **Response**
-- success : `200 Ok`
+- success : `HTTP_200_OK`
 ```
 [
     {
@@ -672,6 +656,25 @@ GET | `/perfume/survey/`
 
 <br>
 
+
+## 향수 추천 선호도조사 생성 API
+method | url
+-- | --
+POST | `/perfume/survey/`
+
+**Request**
+```
+{
+    'perfume_id':[perfume_id]
+}
+```
+**Response**
+- success : `HTTP_200_OK`
+
+- fail : `HTTP_400_BAD_REQUEST`
+
+<br>
+
 ## 향수 추천리스트 조회 API
 method | url
 -- | --
@@ -682,7 +685,7 @@ GET | `/perfume/recommend/`
 
 ```
 **Response**
-- success : `200 Ok`
+- success : `HTTP_200_OK`
 ```
 [
      {
@@ -723,7 +726,7 @@ GET | `/perfume/<int:perfume_id>/recommend/`
 
 ```
 **Response**
-- success : `200 Ok`
+- success : `HTTP_200_OK`
 ```
 [
      {
@@ -764,7 +767,7 @@ GET | `/perfume/brand/`
 
 ```
 **Response**
-- success : `200 Ok`
+- success : `HTTP_200_OK`
 ```
 [
   {
@@ -792,7 +795,7 @@ GET | `/perfume/brand/<int:brand_id>/`
 
 ```
 **Response**
-- success : `200 Ok`
+- success : `HTTP_200_OK`
 ```
 {
     "id": 73,
@@ -842,7 +845,7 @@ GET | `/perfume/brand/random/`
 
 ```
 **Response**
-- success : `200 Ok`
+- success : `HTTP_200_OK`
 ```
 [
     {
@@ -870,7 +873,7 @@ GET | `/perfume/<int:perfume_id>/reviews/`
 
 ```
 **Response**
-- success : `200 Ok`
+- success : `HTTP_200_OK`
 ```
 [
     {
