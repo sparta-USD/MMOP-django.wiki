@@ -218,3 +218,89 @@ GET | /perfume/survey/
 ]
 ```
 - fail : `HTTP_400_BAD_REQUEST`
+
+<br>
+
+## 향수 추천리스트 조회 API
+method | url
+-- | --
+GET | /perfume/recommend/
+
+**Request**
+```
+
+```
+**Response**
+- success : `200 Ok`
+```
+[
+     {
+        "id": id,
+        "perfume_reviews": [],
+        "avg_grade": avg_grade,
+        "likes": [],
+        "likes_count": likes_count,
+        "brand_title": brand_title,
+        "top_notes": [],
+        "heart_notes": [],
+        "base_notes": [],
+        "none_notes": [],
+        "origin_id": origin_id,
+        "image": image,
+        "title": title,
+        "gender": gender,
+        "price": price,
+        "price_unit": "USD",
+        "launch_date": launch_date,
+        "desc": desc,
+        "desc_ko": desc_ko,
+        "brand": brand
+    },
+....
+]
+```
+
+<br>
+
+## 특정향수에 따른 추천 향수리스트 조회 API
+method | url
+-- | --
+GET | /perfume/<int:perfume_id>/recommend/
+
+**Request**
+```
+
+```
+**Response**
+- success : `200 Ok`
+```
+[
+     {
+        "id": id,
+        "perfume_reviews": [],
+        "avg_grade": avg_grade,
+        "likes": [],
+        "likes_count": likes_count,
+        "brand_title": brand_title,
+        "top_notes": [],
+        "heart_notes": [],
+        "base_notes": [],
+        "none_notes": [],
+        "origin_id": origin_id,
+        "image": image,
+        "title": title,
+        "gender": gender,
+        "price": price,
+        "price_unit": "USD",
+        "launch_date": launch_date,
+        "desc": desc,
+        "desc_ko": desc_ko,
+        "brand": brand
+    },
+....
+]
+```
+
+<br>
+
+## 전체 브랜드 조회 API
