@@ -4,14 +4,14 @@ method | url
 -- | --
 POST | `/users/signin/`
 
-Request
+**Request**
 ```
 {    
     "email":email,   
     “password":password 
 }
 ```
-Response
+**Response**
 - success : `HTTP_200_OK`
 ```
 {    
@@ -28,10 +28,10 @@ method | url
 -- | --
 GET | `/users/activate/<str:uidb64>/<str:token>/`
 
-Request
+**Request**
 ```
 ```
-Response
+**Response**
 - success : `HTTP_200_OK`
 ```
 {
@@ -47,7 +47,7 @@ method | url
 -- | --
 POST | `/users/signup/`
 
-Request
+**Request**
 ```
 {
    "email":email,
@@ -56,7 +56,7 @@ Request
    "password2":password2
 }
 ```
-Response
+**Response**
 - success : `HTTP_200_OK`
 ```
 {
@@ -76,13 +76,13 @@ method | url
 -- | --
 POST | `/users/oauth/callback/kakao/`
 
-Request
+**Request**
 ```
 {
     "token": kakao_access_token
 }
 ```
-Response
+**Response**
 - success : `HTTP_200_OK`
 ```
 {
@@ -99,13 +99,13 @@ method | url
 -- | --
 POST | `/users/password_reset/`
 
-Request
+**Request**
 ```
 {
    "email":email
 }
 ```
-Response
+**Response**
 - success : `HTTP_200_OK`
 ```
 {
@@ -123,14 +123,14 @@ method | url
 -- | --
 POST | `/users/password_reset_confirm/<uidb64>/<token>`
 
-Request
+**Request**
 ```
 {
   "new_password":new_password,
   "new_password2":new_password2
 }
 ```
-Response
+**Response**
 - success : `HTTP_200_OK` 
 ```
 password_reset_done.html
@@ -139,7 +139,6 @@ password_reset_done.html
 
 <br>
 <hr>
-<br>
 
 # Custom_Perfume 앱 API
 
@@ -148,7 +147,7 @@ method | url
 -- | --
 GET | `/custom_perfume/`
 
-Response
+**Response**
 - success : `HTTP_200_OK`
 ```
 {
@@ -159,19 +158,22 @@ Response
   "note01" : { 
     "id": id,                 
     "name":name,                   
-    "kor_name":kor_name,                   "image":image,                   
+    "kor_name":kor_name,                   
+    "image":image,                   
     "note_category":note_category 
   },
   "note02" : { 
     "id": id,                 
     "name":name,                   
-    "kor_name":kor_name,                   "image":image,                   
+    "kor_name":kor_name,                   
+    "image":image,                   
     "note_category":note_category 
   },
   "note03" : { 
     "id": id,                 
     "name":name,                   
-    "kor_name":kor_name,                   "image":image,                   
+    "kor_name":kor_name,                   
+    "image":image,                   
     "note_category":note_category 
   },
   "package": { 
@@ -190,7 +192,7 @@ method | url
 -- | --
 POST | `/custom_perfume/`
 
-Request
+**Request**
 ```
 {
   "id":id,   
@@ -205,7 +207,7 @@ Request
 }
 ```
 
-Response
+**Response**
 - success : `HTTP_201_CREATED`
 
 - - fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
@@ -215,9 +217,9 @@ Response
 ## 커스텀 향수 상세 조회 API
 method | url
 -- | --
-GET | `/custom_perfume//<int:custom_perfume_id>`
+GET | `/custom_perfume/<int:custom_perfume_id>`
 
-Response
+**Response**
 - success : `HTTP_200_OK`
 ```
 {
@@ -228,19 +230,22 @@ Response
   "note01" : { 
     "id": id,                 
     "name":name,                   
-    "kor_name":kor_name,                   "image":image,                   
+    "kor_name":kor_name,                   
+    "image":image,                   
     "note_category":note_category 
   },
   "note02" : { 
     "id": id,                 
     "name":name,                   
-    "kor_name":kor_name,                   "image":image,                   
+    "kor_name":kor_name,                   
+    "image":image,                   
     "note_category":note_category 
   },
   "note03" : { 
     "id": id,                 
     "name":name,                   
-    "kor_name":kor_name,                   "image":image,                   
+    "kor_name":kor_name,                   
+    "image":image,                   
     "note_category":note_category 
   },
   "package": { 
@@ -258,7 +263,7 @@ method | url
 -- | --
 DELETE | `/custom_perfume/<int:custom_perfume_id>`
 
-Response
+**Response**
 - success : `HTTP_204_NO_CONTENT`
 ```
 {
@@ -266,17 +271,17 @@ Response
 }
 ```
 
-
 - fail : `HTTP_401_UNAUTHORIZED` `HTTP_403_FORBIDDEN`
 
 <br>
+
 ***
 
 # Perfume앱 API
 ## 향수목록 조회 API
 method | url
 -- | --
-GET | /perfume/
+GET | `/perfume/`
 
 **Request**
 ```
@@ -362,7 +367,7 @@ GET | /perfume/
 ## 향수목록 simple 조회 API
 method | url
 -- | --
-GET | /perfume/simple/
+GET | `/perfume/simple/`
 
 **Request**
 ```
@@ -420,7 +425,7 @@ GET | /perfume/simple/
 ## 선호도조사 API
 method | url
 -- | --
-GET | /perfume/survey/
+GET | `/perfume/survey/`
 
 **Request**
 ```
@@ -447,7 +452,7 @@ GET | /perfume/survey/
 ## 향수 추천리스트 조회 API
 method | url
 -- | --
-GET | /perfume/recommend/
+GET | `/perfume/recommend/`
 
 **Request**
 ```
@@ -488,7 +493,7 @@ GET | /perfume/recommend/
 ## 특정향수에 따른 추천 향수리스트 조회 API
 method | url
 -- | --
-GET | /perfume/<int:perfume_id>/recommend/
+GET | `/perfume/<int:perfume_id>/recommend/`
 
 **Request**
 ```
