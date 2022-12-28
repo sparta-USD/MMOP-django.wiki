@@ -15,7 +15,7 @@ POST | /users/signin/
     “password”:password 
 }
 ```
-### Response
+#### Response
 success : `200 Ok`
 ```
 {    
@@ -32,10 +32,10 @@ method | url
 -- | --
 GET | /users/activate/<str:uidb64>/<str:token>/
 
-### Request
+#### Request
 ```
 ```
-### Response
+#### Response
 success : `200 Ok`
 ```
 {
@@ -51,7 +51,7 @@ method | url
 -- | --
 POST | /users/signup/
 
-### Request
+#### Request
 ```
 {
    ”email”:email,
@@ -60,7 +60,7 @@ POST | /users/signup/
    "password2":password2
 }
 ```
-### Response
+#### Response
 success : `200 Ok`
 ```
 {
@@ -80,13 +80,13 @@ method | url
 -- | --
 POST | /users/oauth/callback/kakao/
 
-### Request
+#### Request
 ```
 {
     "token": kakao_access_token
 }
 ```
-### Response
+#### Response
 success : `200 Ok`
 ```
 {
@@ -103,13 +103,13 @@ method | url
 -- | --
 POST | /users/oauth/callback/kakao/
 
-### Request
+#### Request
 ```
 {
     "token": kakao_access_token
 }
 ```
-### Response
+#### Response
 success : `200 Ok`
 ```
 {
@@ -126,13 +126,13 @@ method | url
 -- | --
 POST | /users/oauth/callback/kakao/
 
-### Request
+#### Request
 ```
 {
     "token": kakao_access_token
 }
 ```
-### Response
+#### Response
 success : `200 Ok`
 ```
 {
@@ -152,7 +152,7 @@ method | url
 -- | --
 GET | /custom_perfume/
 
-### Response
+#### Response
 success : `200 Ok`
 ```
 {
@@ -194,7 +194,7 @@ method | url
 -- | --
 POST | /custom_perfume/
 
-### Request
+#### Request
 ```
 {
   "id":id,   
@@ -209,7 +209,7 @@ POST | /custom_perfume/
 }
 ```
 
-### Response
+#### Response
 success : `HTTP_201_CREATED`
 
 Fail : `HTTP_400_BAD_REQUEST` `HTTP_401_UNAUTHORIZED`
@@ -221,7 +221,7 @@ method | url
 -- | --
 DELETE | /custom_perfume/< int:custom_perfume_id >
 
-### Response
+#### Response
 success : `HTTP_201_CREATED`
 ```
 {
